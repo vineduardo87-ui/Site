@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defesa do Cidadão - Portal de Denúncia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-info">Portal Defesa do Cidadão • Anonimato Criptográfico • Proteção de Dados</div>
+
+<header>
+    <h1>Defesa do Cidadão</h1>
+    <p>Escolha o canal adequado para registrar sua denúncia com segurança</p>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('geral', this)">📂 Geral</button>
+    <button class="tab-btn" onclick="openTab('mulher', this)">💜 Canal da Mulher</button>
+    <button class="tab-btn" onclick="openTab('direitos', this)">⚖️ Direitos Humanos</button>
+</nav>
+
+<div class="container">
+    
+    <!-- Canal Geral -->
+    <div id="geral" class="section-panel active">
+        <div class="intro-box">
+            <h2 style="margin:0; font-size: 1.3rem;">Ocorrências de Ordem Pública</h2>
+            <p style="margin:5px 0 0; font-size: 0.85rem; color: var(--text-muted)">Segurança pública, infraestrutura urbana e ilícitos comuns.</p>
+        </div>
+        
+        <div class="emergency-grid">
+            <div class="emergency-item"><small>Polícia</small><strong>190</strong></div>
+            <div class="emergency-item"><small>Urgência</small><strong>192</strong></div>
+            <div class="emergency-item"><small>Bombeiros</small><strong>193</strong></div>
+        </div>
+
+        <div class="card">
+            <label>Tipo de Ocorrência</label>
+            <select id="tipo-geral">
+                <option>Furto ou Roubo</option>
+                <option>Tráfico de Substâncias Ilícitas</option>
+                <option>Perturbação da Ordem</option>
+                <option>Crimes Ambientais</option>
+            </select>
+            
+            <label>Localização dos Fatos</label>
+            <input type="text" placeholder="Local exato ou referências próximas...">
+            
+            <label>Relato Detalhado (Manter Anonimato)</label>
+            <textarea rows="4" placeholder="Descreva o que aconteceu sem incluir seus dados pessoais..."></textarea>
+            
+            <button class="btn-send" onclick="finalizar('geral')">Submeter Denúncia</button>
+            <div id="prot-geral" class="protocol-area"></div>
+        </div>
+    </div>
+
+    <!-- Canal da Mulher -->
+    <div id="mulher" class="section-panel">
+        <div class="intro-box" style="border-color: var(--woman-theme); background: rgba(91, 33, 182, 0.05);">
+            <h2 style="margin:0; font-size: 1.3rem; color: #a78bfa;">Proteção e Integridade Feminina</h2>
+            <p style="margin:5px 0 0; font-size: 0.85rem; color: #8b5cf6;">Atendimento especializado para violência doméstica e assédio.</p>
+        </div>
+
+        <div class="emergency-grid">
+            <div class="emergency-item" style="border-color: var(--woman-theme);"><small>Apoio Mulher</small><strong style="color: #a78bfa;">180</strong></div>
+            <div class="emergency-item"><small>Urgência</small><strong>190</strong></div>
+        </div>
+
+        <div class="card" style="border-left-color: var(--woman-theme);">
+            <label>Classificação do Abuso</label>
+            <select>
+                <option>Violência Física / Agressão</option>
+                <option>Ameaça ou Coação</option>
+                <option>Assédio Moral ou Sexual</option>
+                <option>Cárcere / Impedimento de Locomoção</option>
+            </select>
+            
+            <label>Endereço do Incidente</label>
+            <input type="text" placeholder="Rua, Bloco, Apartamento...">
+            
+            <label>Relato Protegido</label>
+            <textarea rows="4" placeholder="Relate o ocorrido com a maior precisão possível..."></textarea>
+            
+            <button class="btn-send" style="background: var(--woman-theme); border-color: #7c3aed;" onclick="finalizar('mulher')">Enviar Relatório Prioritário</button>
+            <div id="prot-mulher" class="protocol-area"></div>
+        </div>
+    </div>
+
+    <!-- Canal Direitos Humanos -->
+    <div id="direitos" class="section-panel">
+        <div class="intro-box" style="border-color: var(--rights-theme); background: rgba(21, 94, 117, 0.05);">
+            <h2 style="margin:0; font-size: 1.3rem; color: #22d3ee;">Defesa dos Direitos Fundamentais</h2>
+            <p style="margin:5px 0 0; font-size: 0.85rem; color: #0891b2;">Combate à discriminação e defesa da dignidade humana.</p>
+        </div>
+
+        <div class="emergency-grid">
+            <div class="emergency-item" style="border-color: var(--rights-theme);"><small>Disque Direitos</small><strong style="color: #22d3ee;">100</strong></div>
+        </div>
+
+        <div class="card" style="border-left-color: var(--rights-theme);">
+            <label>Natureza da Violação</label>
+            <select>
+                <option>Discriminação ou Preconceito</option>
+                <option>Exploração de Vulneráveis</option>
+                <option>Abuso de Poder</option>
+                <option>Trabalho Degradante</option>
+            </select>
+            
+            <label>Relato dos Fatos</label>
+            <textarea rows="5" placeholder="Descreva a violação de direitos de forma clara..."></textarea>
+            
+            <button class="btn-send" style="background: var(--rights-theme); border-color: #0e7490;" onclick="finalizar('direitos')">Submeter à Ouvidoria</button>
+            <div id="prot-direitos" class="protocol-area"></div>
+        </div>
+    </div>
+
+    <!-- Verificação de Status -->
+    <div class="status-card">
+        <h3>Consultar Protocolo</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Insira o código gerado pelo sistema para verificar o andamento.</p>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="input-prot" placeholder="Código ID-XXXXXX" style="margin:0;">
+            <button onclick="consultar()" style="background: #ffffff; color: #000000; border:none; padding: 0 25px; font-weight: 800; cursor: pointer; text-transform: uppercase; font-size: 0.75rem;">Verificar</button>
+        </div>
+        <p id="status-display" style="margin-top: 1.5rem; font-weight: 700; color: #4ade80; display: none; text-align: center; font-size: 0.9rem;"></p>
+    </div>
+
+</div>
+<script src="script.js"></script>
+
+
+</body>
+</html>
